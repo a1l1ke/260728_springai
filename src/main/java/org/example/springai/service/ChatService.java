@@ -3,7 +3,6 @@ package org.example.springai.service;
 import lombok.RequiredArgsConstructor;
 import org.example.springai.dto.ChatDTO;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
@@ -15,8 +14,10 @@ public class ChatService {
 //    private final ChatModel chatModel;
     private final ChatClient groqChatClient; // ChatClient로 현재는 등록된 게 1개
 
-    @Qualifier("googleGenAiChatModel")
-    private final ChatModel geminiChatModel;
+    //    @Qualifier("googleGenAiChatModel")
+//    private final ChatModel geminiChatModel;
+    @Qualifier("geminiChatClient")
+    private final ChatClient geminiChatClient;
 
     public String chat(ChatDTO dto) {
         System.out.println("dto = " + dto);
@@ -28,7 +29,8 @@ public class ChatService {
                 return groqChatClient.prompt().user(dto.message()).call().content();
             }
             case google -> {
-                return geminiChatModel.call(dto.message());
+//                return geminiChatModel.call(dto.message());
+                return geminiChatClient.prompt().user(dto.message()).call().content();
             }
             default -> {
                 throw new RuntimeException("지원하지 않는 Provider : %s".formatted(dto.provider()));
