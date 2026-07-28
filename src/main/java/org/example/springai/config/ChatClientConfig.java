@@ -65,6 +65,7 @@ public class ChatClientConfig {
 
     @Bean
     public ChatClient nimChatClient(@Qualifier("nimChatModel") ChatModel chatModel) {
+        // deepseek-ai/deepseek-v4-flash
         String model = "stepfun-ai/step-3.7-flash";
         return ChatClient
                 .builder(chatModel)
