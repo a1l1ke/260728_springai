@@ -3,6 +3,7 @@ package org.example.springai.service;
 import lombok.RequiredArgsConstructor;
 import org.example.springai.dto.ChatDTO;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
@@ -29,7 +30,15 @@ public class ChatService {
         switch (dto.provider()) {
             case groq -> {
 //                return chatModel.call(dto.message());
-                return groqChatClient.prompt().user(dto.message()).call().content();
+                return groqChatClient.prompt()
+                        .system("제공 받은 내용을 Y 또는 N으로 답하시오")
+                        .user(dto.message())
+                        .options(ChatOptions.builder()
+                                .model("llama-3.3-70b-versatile")
+                                .temperature(0.0)
+                                .maxTokens(16)
+                        )
+                        .call().content();
             }
             case google -> {
 //                return geminiChatModel.call(dto.message());
