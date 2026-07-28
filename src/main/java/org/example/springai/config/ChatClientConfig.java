@@ -2,6 +2,8 @@ package org.example.springai.config;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
+import org.springframework.ai.google.genai.common.GoogleGenAiThinkingLevel;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
@@ -39,6 +41,11 @@ public class ChatClientConfig {
         return ChatClient
                 .builder(chatModel)
                 .defaultSystem(systemMessage)
+                .defaultOptions(GoogleGenAiChatOptions.builder()
+                        // gemini-3.5-flash-lite -> gemini-3.1-flash-lite
+                        .model("gemini-3.5-flash-lite")
+//                        .model("gemini-3.1-flash-lite")
+                        .thinkingLevel(GoogleGenAiThinkingLevel.LOW))
                 .build();
     }
 }
