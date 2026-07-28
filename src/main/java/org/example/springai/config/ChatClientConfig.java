@@ -68,6 +68,7 @@ public class ChatClientConfig {
         return ChatClient
                 .builder(chatModel)
                 .defaultSystem(systemMessage)
+                .defaultOptions(OpenAiChatOptions.builder().reasoningEffort("low"))
                 .build();
     }
 }
