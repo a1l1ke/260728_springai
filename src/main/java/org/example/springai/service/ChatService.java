@@ -19,6 +19,9 @@ public class ChatService {
     @Qualifier("geminiChatClient")
     private final ChatClient geminiChatClient;
 
+    @Qualifier("nimChatClient")
+    private final ChatClient nimChatClient;
+
     public String chat(ChatDTO dto) {
         System.out.println("dto = " + dto);
 //        return chatModel.call(dto.message());
@@ -31,6 +34,9 @@ public class ChatService {
             case google -> {
 //                return geminiChatModel.call(dto.message());
                 return geminiChatClient.prompt().user(dto.message()).call().content();
+            }
+            case nim -> {
+                return nimChatClient.prompt().user(dto.message()).call().content();
             }
             default -> {
                 throw new RuntimeException("지원하지 않는 Provider : %s".formatted(dto.provider()));
