@@ -65,10 +65,12 @@ public class ChatClientConfig {
 
     @Bean
     public ChatClient nimChatClient(@Qualifier("nimChatModel") ChatModel chatModel) {
+        String model = "stepfun-ai/step-3.7-flash";
         return ChatClient
                 .builder(chatModel)
                 .defaultSystem(systemMessage)
-                .defaultOptions(OpenAiChatOptions.builder().reasoningEffort("low"))
+                .defaultOptions(OpenAiChatOptions.builder()
+                        .model(model))
                 .build();
     }
 }
